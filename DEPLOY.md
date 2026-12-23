@@ -22,7 +22,7 @@ mysql -uroot -p --default-character-set=utf8mb4 < db/schema.sql
 mysql -uroot -p --default-character-set=utf8mb4 < db/seed.sql
 ```
 
-- `db/schema.sql`：建库、5 张表、唯一约束、外键、8 个索引与 `CHECK(score BETWEEN 1 AND 5)`；
+- `db/schema.sql`：建库、5 张表、5 个唯一约束、7 个二级索引与 `CHECK(score BETWEEN 1 AND 5)`；
   不写数据，可重复执行（`CREATE TABLE IF NOT EXISTS`）。
 - `db/seed.sql`：演示数据——8 个账号（口令均 `123456`，PBKDF2 摘要）、7 位陪玩师
   （1 位待审）、4 笔不同状态的订单、1 条评价、1 条结算。**重复执行会重复插入，先清库再跑。**

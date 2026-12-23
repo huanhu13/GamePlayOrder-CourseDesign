@@ -33,7 +33,7 @@
    mysql -uroot -p < db/schema.sql
    mysql -uroot -p gameplayorder < db/seed.sql
    ```
-   脚本会创建 `gameplayorder` 库、5 张表、唯一约束、外键与 8 个索引，并写入演示数据。
+   脚本会创建 `gameplayorder` 库、5 张表、5 个唯一约束与 7 个二级索引，并写入演示数据。
 3. **配置连接**（本机 `db.properties` 不入库）：
    ```bash
    cp src/main/resources/db.properties.example src/main/resources/db.properties
