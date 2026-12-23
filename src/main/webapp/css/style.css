@@ -16,6 +16,14 @@ body {
 a { color: #8ab4ff; text-decoration: none; }
 a:hover { color: #b3ccff; }
 
+/* 整页统一背景图（资料页 / 申请页） */
+body.page-bg {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
 .container { width: 1100px; max-width: 94%; margin: 24px auto; }
 
 /* ---------- 顶部导航 ---------- */
@@ -463,8 +471,9 @@ input[type="datetime-local"] { color-scheme: dark; }
 /* ---------- 陪玩师个人资料主页 ---------- */
 .profile-hero {
     position: relative; border-radius: 20px; overflow: hidden;
-    min-height: 260px; margin-bottom: 20px;
-    background-color: #141a30; background-size: cover; background-position: center;
+    min-height: 240px; margin-bottom: 20px;
+    background: linear-gradient(180deg, rgba(23,28,50,.35), rgba(23,28,50,.7));
+    border: 1px solid rgba(255,255,255,.08);
 }
 .profile-cover-mask {
     position: absolute; inset: 0;
@@ -501,14 +510,6 @@ input[type="datetime-local"] { color-scheme: dark; }
 .profile-voice { text-align: center; color: #9aa7c4; font-size: 12px; flex-shrink: 0; }
 .profile-voice .wave { justify-content: center; margin-bottom: 6px; }
 .profile-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
-.about-panel {
-    position: relative; background-size: cover; background-position: center; overflow: hidden;
-}
-.about-panel::before {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(120deg, rgba(23,28,50,.94), rgba(23,28,50,.82));
-}
-.about-panel > * { position: relative; z-index: 1; }
 .profile-intro { color: #d7deee; font-size: 14px; line-height: 2; margin-bottom: 20px; }
 .profile-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .profile-info-grid > div {
@@ -546,11 +547,7 @@ input[type="datetime-local"] { color-scheme: dark; }
     margin: 34px auto; border-radius: 20px; overflow: hidden;
     border: 1px solid rgba(255,255,255,.08); box-shadow: 0 20px 60px rgba(0,0,0,.5);
 }
-.apply-banner { position: relative; background-size: cover; background-position: center; min-height: 560px; }
-.apply-banner-mask {
-    position: absolute; inset: 0;
-    background: linear-gradient(200deg, rgba(124,92,255,.28) 0%, rgba(11,15,28,.88) 85%);
-}
+.apply-banner { position: relative; min-height: 560px; }
 .apply-banner-text { position: relative; z-index: 1; padding: 48px 40px; }
 .apply-banner-text h1 { color: #fff; font-size: 40px; line-height: 1.3; margin-bottom: 16px; }
 .apply-banner-text h1 em {

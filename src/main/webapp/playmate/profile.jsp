@@ -8,7 +8,7 @@
     <title>${profile.nickname} 的个人资料 - 陪玩订单系统</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
-<body>
+<body class="page-bg" style="background-image:linear-gradient(rgba(11,15,28,.82),rgba(11,15,28,.92)),url('${cover}');">
 <%@ include file="/common/nav.jsp" %>
 <%@ include file="/common/cover.jspf" %>
 <div class="container">
@@ -18,9 +18,8 @@
         <c:remove var="msg" scope="session"/>
     </c:if>
 
-    <%-- ===== 顶部封面 + 资料头 ===== --%>
-    <div class="profile-hero" style="background-image:url('${cover}');">
-        <div class="profile-cover-mask"></div>
+    <%-- ===== 资料头（背景为整页背景图） ===== --%>
+    <div class="profile-hero">
         <div class="profile-head">
             <div class="profile-avatar">
                 ${fn:substring(empty profile.nickname ? '玩' : profile.nickname, 0, 1)}
@@ -67,7 +66,7 @@
 
         <%-- 左栏：关于我 + 玩家评价 --%>
         <div>
-            <div class="panel about-panel" style="background-image:url('${cover}');">
+            <div class="panel">
                 <div class="section-head"><h2>关于我</h2></div>
                 <p class="profile-intro">${empty profile.intro
                     ? '你好呀～专注上分与教学，心态稳定不摆烂，擅长带老板轻松赢下每一局。无论是排位冲分还是休闲娱乐，都能陪你玩得开心，欢迎下单！'

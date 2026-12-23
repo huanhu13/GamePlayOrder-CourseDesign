@@ -6,14 +6,13 @@
     <title>申请成为陪玩师 - 陪玩订单系统</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
-<body>
+<body class="page-bg" style="background-image:linear-gradient(rgba(11,15,28,.82),rgba(11,15,28,.92)),url('${pageContext.request.contextPath}/images/gaming-room.jpg');">
 <%@ include file="/common/nav.jsp" %>
 <div class="container">
     <div class="apply-wrap">
 
-        <%-- 左侧：背景图 + 入驻权益 --%>
-        <div class="apply-banner" style="background-image:url('${pageContext.request.contextPath}/images/gaming-room.jpg');">
-            <div class="apply-banner-mask"></div>
+        <%-- 左侧：入驻权益（背景为整页背景图） --%>
+        <div class="apply-banner">
             <div class="apply-banner-text">
                 <span class="hero-tag">JOIN US · 陪玩师入驻</span>
                 <h1>把热爱<br>变成<em>收益</em></h1>
