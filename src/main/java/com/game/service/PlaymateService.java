@@ -90,6 +90,11 @@ public class PlaymateService {
         return playmateDao.findById(id);
     }
 
+    /** 根据用户 id 查询陪玩师资料（陪玩师工作台用） */
+    public Playmate findByUserId(int userId) throws Exception {
+        return playmateDao.findByUserId(userId);
+    }
+
     /** 判断字符串是否为空 */
     private boolean isEmpty(String s) {
         return s == null || s.trim().isEmpty();

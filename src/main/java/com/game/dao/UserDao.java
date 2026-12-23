@@ -86,6 +86,22 @@ public class UserDao {
         }
     }
 
+    /** 统计注册用户总数 */
+    public int count() throws SQLException {
+        String sql = "SELECT COUNT(*) FROM user";
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
+            return rs.next() ? rs.getInt(1) : 0;
+        } finally {
+            DBUtil.close(rs, ps, conn);
+        }
+    }
+
     /** 结果集 -> 实体映射 */
     private User mapRow(ResultSet rs) throws SQLException {
         User user = new User();

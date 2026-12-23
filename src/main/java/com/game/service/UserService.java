@@ -67,6 +67,11 @@ public class UserService {
         return user;
     }
 
+    /** 注册用户总数（管理后台统计用） */
+    public int count() throws Exception {
+        return userDao.count();
+    }
+
     /** 判断字符串是否为空 */
     private boolean isEmpty(String s) {
         return s == null || s.trim().isEmpty();
