@@ -121,8 +121,21 @@
                         </div>
                         <div class="mate-intro">${empty p.intro ? '服务态度好，技术过硬，带你轻松赢下每一局！' : p.intro}</div>
                         <div class="mate-foot">
-                            <div class="price">¥${p.price}<small> /小时</small></div>
-                            <div class="meta">接单 <b>${p.id * 37 + 128}</b> · ⭐ ${p.avgScore}</div>
+                            <div>
+                                <div class="price">¥${p.price}<small> /小时</small></div>
+                                <div class="meta">接单 <b>${p.id * 37 + 128}</b> · ⭐ ${p.avgScore}</div>
+                            </div>
+                            <c:choose>
+                                <c:when test="${loginUser.role == 0}">
+                                    <a class="btn btn-sm" href="${pageContext.request.contextPath}/order/create?playmateId=${p.id}">立即下单</a>
+                                </c:when>
+                                <c:when test="${empty loginUser}">
+                                    <a class="btn btn-sm btn-ghost" href="${pageContext.request.contextPath}/login.jsp">登录下单</a>
+                                </c:when>
+                                <c:otherwise>
+                                    <span class="badge badge-gray">玩家可下单</span>
+                                </c:otherwise>
+                            </c:choose>
                         </div>
                     </div>
                 </div>
@@ -143,6 +156,16 @@
                             <div class="rank-sub">${p.gameName} · ${p.area}</div>
                         </div>
                         <span class="rank-score">⭐ ${p.avgScore}</span>
+                        <c:choose>
+                            <c:when test="${loginUser.role == 0}">
+                                <a class="btn btn-sm" style="margin-left:14px;"
+                                   href="${pageContext.request.contextPath}/order/create?playmateId=${p.id}">下单</a>
+                            </c:when>
+                            <c:when test="${empty loginUser}">
+                                <a class="btn btn-sm btn-ghost" style="margin-left:14px;"
+                                   href="${pageContext.request.contextPath}/login.jsp">登录下单</a>
+                            </c:when>
+                        </c:choose>
                     </div>
                 </c:forEach>
                 <c:if test="${empty recommendList}">

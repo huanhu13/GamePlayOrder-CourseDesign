@@ -120,6 +120,25 @@ public class PlaymateDao {
         }
     }
 
+    /** 陪玩师修改个人资料（擅长游戏、大区段位、价格、简介） */
+    public void updateProfile(int id, String gameName, String area, BigDecimal price, String intro) throws SQLException {
+        String sql = "UPDATE playmate SET game_name = ?, area = ?, price = ?, intro = ? WHERE id = ?";
+        Connection conn = null;
+        PreparedStatement ps = null;
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(sql);
+            ps.setString(1, gameName);
+            ps.setString(2, area);
+            ps.setBigDecimal(3, price);
+            ps.setString(4, intro);
+            ps.setInt(5, id);
+            ps.executeUpdate();
+        } finally {
+            DBUtil.close(ps, conn);
+        }
+    }
+
     /** 更新审核状态 */
     public void updateStatus(int id, int status) throws SQLException {
         String sql = "UPDATE playmate SET status = ? WHERE id = ?";

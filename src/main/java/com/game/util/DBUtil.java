@@ -27,7 +27,7 @@ public class DBUtil {
     /** 默认连接地址，可在 db.properties 或环境变量中覆盖 */
     private static final String DEFAULT_URL =
             "jdbc:mysql://localhost:3306/gameplayorder"
-            + "?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8";
+            + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8";
     private static final String DEFAULT_USERNAME = "root";
     private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
 

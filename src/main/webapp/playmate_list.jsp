@@ -61,7 +61,7 @@
                             <div class="avatar">${fn:substring(p.nickname, 0, 1)}</div>
                             <div>
                                 <div class="name-row">
-                                    <span class="name">${p.nickname}</span>
+                                    <a class="name" href="${pageContext.request.contextPath}/playmate/profile?id=${p.id}">${p.nickname}</a>
                                     <span class="vip">V${p.id % 3 + 3}</span>
                                 </div>
                                 <div class="area">${p.area}</div>

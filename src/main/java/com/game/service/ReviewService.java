@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 
 /**
  * 评价业务层：用户评价 + 完成订单 + 生成结算 + 刷新陪玩师评分
@@ -114,6 +115,11 @@ public class ReviewService {
                 }
             }
         }
+    }
+
+    /** 查询某陪玩师收到的评价（陪玩师个人资料页展示用） */
+    public List<Review> listByPlaymateId(int playmateId) throws Exception {
+        return reviewDao.listByPlaymateId(playmateId);
     }
 
     /** 回滚并忽略回滚自身的异常，保证原始异常能向上抛 */

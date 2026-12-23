@@ -35,6 +35,12 @@ public class LoginFilter implements Filter {
             resp.sendRedirect(req.getContextPath() + "/login.jsp");
             return;
         }
+        // 管理员页面仅允许 role=2 访问，防止普通用户/陪玩师直接输入 URL 进入
+        String path = req.getRequestURI().substring(req.getContextPath().length());
+        if (path.startsWith("/admin/") && loginUser.getRole() != 2) {
+            resp.sendRedirect(req.getContextPath() + "/home");
+            return;
+        }
         chain.doFilter(request, response);
     }
 }

@@ -142,6 +142,38 @@ public class PlaymateService {
         return playmateDao.findById(id);
     }
 
+    /** 根据用户 id 查询陪玩师资料（陪玩师工作台用） */
+    public Playmate findByUserId(int userId) throws Exception {
+        return playmateDao.findByUserId(userId);
+    }
+
+    /**
+     * 陪玩师修改个人资料
+     * 仅允许已入驻的本人修改；改价/改游戏与段位即时生效，不影响历史订单
+     */
+    public void updateProfile(User loginUser, String gameName, String area, String price, String intro) throws Exception {
+        if (isEmpty(gameName)) {
+            throw new IllegalArgumentException("擅长游戏不能为空");
+        }
+        if (isEmpty(area)) {
+            throw new IllegalArgumentException("大区/段位不能为空");
+        }
+        BigDecimal priceVal;
+        try {
+            priceVal = new BigDecimal(price);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("价格必须是数字");
+        }
+        if (priceVal.compareTo(BigDecimal.ZERO) <= 0 || priceVal.compareTo(new BigDecimal("9999")) > 0) {
+            throw new IllegalArgumentException("价格必须大于 0 且不超过 9999");
+        }
+        Playmate p = playmateDao.findByUserId(loginUser.getId());
+        if (p == null) {
+            throw new IllegalArgumentException("您还不是陪玩师，请先提交入驻申请");
+        }
+        playmateDao.updateProfile(p.getId(), gameName.trim(), area.trim(), priceVal, intro);
+    }
+
     /** 判断字符串是否为空 */
     private boolean isEmpty(String s) {
         return s == null || s.trim().isEmpty();
