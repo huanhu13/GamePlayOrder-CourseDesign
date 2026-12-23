@@ -100,6 +100,29 @@ public class ReviewDao {
         }
     }
 
+    /**
+     * 平台好评统计：总评价数与 4 星及以上评价数
+     *
+     * @return int[0]=评价总数，int[1]=4 星及以上数量
+     */
+    public int[] platformScoreStats() throws SQLException {
+        String sql = "SELECT COUNT(*), SUM(CASE WHEN score >= 4 THEN 1 ELSE 0 END) FROM review";
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return new int[]{rs.getInt(1), rs.getInt(2)};
+            }
+            return new int[]{0, 0};
+        } finally {
+            DBUtil.close(rs, ps, conn);
+        }
+    }
+
     // ==================== 以下为重载：由上层传入连接，参与同一事务 ====================
 
     /**

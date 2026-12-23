@@ -122,6 +122,15 @@ public class ReviewService {
         return reviewDao.listByPlaymateId(playmateId);
     }
 
+    /** 平台好评率（4 星及以上占比），无评价时返回 100 */
+    public String platformGoodRate() throws Exception {
+        int[] stats = reviewDao.platformScoreStats();
+        if (stats[0] == 0) {
+            return "100";
+        }
+        return String.format("%.0f", stats[1] * 100.0 / stats[0]);
+    }
+
     /** 回滚并忽略回滚自身的异常，保证原始异常能向上抛 */
     private void rollback(Connection conn) {
         if (conn != null) {

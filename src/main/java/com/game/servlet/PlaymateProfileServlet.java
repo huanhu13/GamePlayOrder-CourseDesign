@@ -3,6 +3,7 @@ package com.game.servlet;
 import com.game.entity.Playmate;
 import com.game.entity.Review;
 import com.game.entity.User;
+import com.game.service.OrderService;
 import com.game.service.PlaymateService;
 import com.game.service.ReviewService;
 
@@ -26,6 +27,7 @@ public class PlaymateProfileServlet extends HttpServlet {
 
     private PlaymateService playmateService = new PlaymateService();
     private ReviewService reviewService = new ReviewService();
+    private OrderService orderService = new OrderService();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
@@ -62,10 +64,11 @@ public class PlaymateProfileServlet extends HttpServlet {
             }
 
             List<Review> reviews = reviewService.listByPlaymateId(profile.getId());
+            Integer accepted = orderService.countByPlaymate().get(profile.getId());
             req.setAttribute("profile", profile);
             req.setAttribute("isOwner", isOwner);
             req.setAttribute("reviews", reviews);
-            req.setAttribute("orderCount", profile.getId() * 37 + 128); // 与大厅展示口径一致
+            req.setAttribute("orderCount", accepted == null ? 0 : accepted);
             req.setAttribute("goodRate", reviews.isEmpty() ? "100" : calcGoodRate(reviews));
         } catch (Exception e) {
             req.setAttribute("msg", "资料加载失败：" + e.getMessage());

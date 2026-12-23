@@ -123,7 +123,7 @@
                         <div class="mate-foot">
                             <div>
                                 <div class="price">¥${p.price}<small> /小时</small></div>
-                                <div class="meta">接单 <b>${p.id * 37 + 128}</b> · ⭐ ${p.avgScore}</div>
+                                <div class="meta">接单 <b>${not empty orderCountMap[p.id] ? orderCountMap[p.id] : 0}</b> · ⭐ ${p.avgScore}</div>
                             </div>
                             <c:choose>
                                 <c:when test="${loginUser.role == 0}">
@@ -180,7 +180,7 @@
             <div class="section-head"><h2>平台数据</h2></div>
             <div class="stats" style="flex-direction:column; gap:10px; margin:0;">
                 <div class="stat" style="padding:14px;"><b>${empty playmateCount ? 0 : playmateCount}</b><span>在架陪玩师</span></div>
-                <div class="stat" style="padding:14px;"><b>98.6%</b><span>完单好评率</span></div>
+                <div class="stat" style="padding:14px;"><b>${not empty goodRate ? goodRate : 100}%</b><span>完单好评率</span></div>
                 <div class="stat" style="padding:14px;"><b>7×24h</b><span>全天在线接单</span></div>
             </div>
         </div>

@@ -79,7 +79,7 @@
                         <div class="mate-foot">
                             <div>
                                 <div class="price">¥${p.price}<small> /小时</small></div>
-                                <div class="meta">接单 <b>${p.id * 37 + 128}</b> · ⭐ ${p.avgScore}</div>
+                                <div class="meta">接单 <b>${not empty orderCountMap[p.id] ? orderCountMap[p.id] : 0}</b> · ⭐ ${p.avgScore}</div>
                             </div>
                             <c:choose>
                                 <c:when test="${loginUser.role == 0}">

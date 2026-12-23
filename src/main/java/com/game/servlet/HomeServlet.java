@@ -39,6 +39,7 @@ public class HomeServlet extends HttpServlet {
     private OrderService orderService = new OrderService();
     private SettlementService settlementService = new SettlementService();
     private UserService userService = new UserService();
+    private com.game.service.ReviewService reviewService = new com.game.service.ReviewService();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
@@ -91,6 +92,9 @@ public class HomeServlet extends HttpServlet {
         }
         req.setAttribute("recommendList", recommend);
         req.setAttribute("playmateCount", all.size());
+        // 卡片上的接单数与平台好评率都取自数据库统计，不用展示用的示意值
+        req.setAttribute("orderCountMap", orderService.countByPlaymate());
+        req.setAttribute("goodRate", reviewService.platformGoodRate());
     }
 
     /** 管理员后台：平台整体统计 + 待审核列表 + 最近订单 */

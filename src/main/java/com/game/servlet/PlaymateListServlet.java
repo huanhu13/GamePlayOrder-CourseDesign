@@ -1,5 +1,6 @@
 package com.game.servlet;
 
+import com.game.service.OrderService;
 import com.game.service.PlaymateService;
 
 import javax.servlet.ServletException;
@@ -16,6 +17,7 @@ import java.io.IOException;
 public class PlaymateListServlet extends HttpServlet {
 
     private PlaymateService playmateService = new PlaymateService();
+    private OrderService orderService = new OrderService();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
@@ -24,6 +26,7 @@ public class PlaymateListServlet extends HttpServlet {
             String game = req.getParameter("game");
             req.setAttribute("game", game == null ? "" : game.trim());
             req.setAttribute("playmateList", playmateService.listApproved(game));
+            req.setAttribute("orderCountMap", orderService.countByPlaymate());
         } catch (Exception e) {
             req.setAttribute("msg", "查询陪玩师失败：" + e.getMessage());
         }

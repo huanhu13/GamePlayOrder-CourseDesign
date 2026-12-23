@@ -12,6 +12,7 @@ import java.sql.SQLIntegrityConstraintViolationException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 订单业务层：下单、接单、开始、完成、取消，以及订单状态流转控制
@@ -191,6 +192,11 @@ public class OrderService {
     /** 根据主键查询订单（详情/评价页用） */
     public Orders findById(int orderId) throws Exception {
         return orderDao.findById(orderId);
+    }
+
+    /** 每位陪玩师的有效接单数（首页卡片、资料主页展示用） */
+    public Map<Integer, Integer> countByPlaymate() throws Exception {
+        return orderDao.countByPlaymate();
     }
 
     /**

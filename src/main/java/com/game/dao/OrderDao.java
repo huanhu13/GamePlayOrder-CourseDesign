@@ -9,12 +9,39 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 订单数据访问层（原生 JDBC）
  */
 public class OrderDao {
+
+    /**
+     * 统计每位陪玩师的有效接单数（已接单、进行中、待评价、已完成计入，待接单与已取消不计）
+     *
+     * @return 陪玩师 id -> 接单数
+     */
+    public Map<Integer, Integer> countByPlaymate() throws SQLException {
+        String sql = "SELECT playmate_id, COUNT(*) AS cnt FROM orders "
+                + "WHERE status IN (1, 2, 3, 4) GROUP BY playmate_id";
+        Map<Integer, Integer> map = new HashMap<Integer, Integer>();
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                map.put(rs.getInt("playmate_id"), rs.getInt("cnt"));
+            }
+            return map;
+        } finally {
+            DBUtil.close(rs, ps, conn);
+        }
+    }
 
     /** 查询字段（联表获取用户昵称、陪玩师信息） */
     private static final String BASE_SELECT =
