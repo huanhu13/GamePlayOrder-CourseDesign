@@ -19,8 +19,7 @@
     </c:if>
 
     <%-- ===== 顶部封面 + 资料头 ===== --%>
-    <div class="profile-hero">
-        <img class="profile-cover" src="${cover}" alt="${profile.gameName}">
+    <div class="profile-hero" style="background-image:url('${cover}');">
         <div class="profile-cover-mask"></div>
         <div class="profile-head">
             <div class="profile-avatar">
@@ -68,7 +67,7 @@
 
         <%-- 左栏：关于我 + 玩家评价 --%>
         <div>
-            <div class="panel">
+            <div class="panel about-panel" style="background-image:url('${cover}');">
                 <div class="section-head"><h2>关于我</h2></div>
                 <p class="profile-intro">${empty profile.intro
                     ? '你好呀～专注上分与教学，心态稳定不摆烂，擅长带老板轻松赢下每一局。无论是排位冲分还是休闲娱乐，都能陪你玩得开心，欢迎下单！'
