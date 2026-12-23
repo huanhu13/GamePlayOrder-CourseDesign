@@ -11,6 +11,7 @@ import com.game.entity.User;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.List;
 
 /**
  * 评价业务层：用户评价 + 完成订单 + 生成结算 + 刷新陪玩师评分
@@ -73,5 +74,10 @@ public class ReviewService {
                 .multiply(BigDecimal.ONE.subtract(PLATFORM_RATE))
                 .setScale(2, RoundingMode.HALF_UP)); // 保留两位小数，四舍五入
         settlementDao.insert(settlement);
+    }
+
+    /** 查询某陪玩师收到的评价（个人资料页用） */
+    public List<Review> listByPlaymateId(int playmateId) throws Exception {
+        return reviewDao.listByPlaymateId(playmateId);
     }
 }

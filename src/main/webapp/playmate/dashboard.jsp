@@ -37,7 +37,12 @@
     <%-- 我的资料 + 快捷入口 --%>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px;">
         <div class="panel" style="margin-bottom:0;">
-            <div class="section-head"><h2>我的陪玩资料</h2></div>
+            <div class="section-head">
+                <h2>我的陪玩资料</h2>
+                <c:if test="${not empty myProfile}">
+                    <a class="more" href="${pageContext.request.contextPath}/playmate/profile">查看 / 编辑资料 →</a>
+                </c:if>
+            </div>
             <c:choose>
                 <c:when test="${not empty myProfile}">
                     <div style="display:flex; gap:16px; align-items:center;">

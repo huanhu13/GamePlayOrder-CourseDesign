@@ -22,8 +22,12 @@ public class Review {
     /** 评价时间 */
     private Date createTime;
 
-    /** 附加字段：订单号（联表查询用，非表字段） */
+    /** 附加字段：订单号 / 评价用户昵称（联表查询用，非表字段） */
     private String orderNo;
+    private String userNickname;
+
+    public String getUserNickname() { return userNickname; }
+    public void setUserNickname(String userNickname) { this.userNickname = userNickname; }
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }

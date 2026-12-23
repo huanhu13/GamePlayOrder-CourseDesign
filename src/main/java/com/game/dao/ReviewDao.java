@@ -7,6 +7,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 评价数据访问层（原生 JDBC）
@@ -30,6 +32,37 @@ public class ReviewDao {
             ps.executeUpdate();
         } finally {
             DBUtil.close(ps, conn);
+        }
+    }
+
+    /** 查询某陪玩师收到的评价（联表取评价用户昵称，按时间倒序） */
+    public List<Review> listByPlaymateId(int playmateId) throws SQLException {
+        String sql = "SELECT r.*, u.nickname AS user_nickname FROM review r " +
+                "JOIN user u ON r.user_id = u.id WHERE r.playmate_id = ? ORDER BY r.create_time DESC";
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        List<Review> list = new ArrayList<Review>();
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(sql);
+            ps.setInt(1, playmateId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                Review r = new Review();
+                r.setId(rs.getInt("id"));
+                r.setOrderId(rs.getInt("order_id"));
+                r.setUserId(rs.getInt("user_id"));
+                r.setPlaymateId(rs.getInt("playmate_id"));
+                r.setScore(rs.getInt("score"));
+                r.setContent(rs.getString("content"));
+                r.setCreateTime(rs.getTimestamp("create_time"));
+                r.setUserNickname(rs.getString("user_nickname"));
+                list.add(r);
+            }
+            return list;
+        } finally {
+            DBUtil.close(rs, ps, conn);
         }
     }
 

@@ -16,7 +16,7 @@
             <a href="${pageContext.request.contextPath}/home">接单工作台</a>
             <a href="${pageContext.request.contextPath}/order/list">我的订单</a>
             <a href="${pageContext.request.contextPath}/playmate/list">陪玩大厅</a>
-            <a href="${pageContext.request.contextPath}/playmate/apply">我的资料</a>
+            <a href="${pageContext.request.contextPath}/playmate/profile">我的资料</a>
         </c:when>
         <c:otherwise>
             <a href="${pageContext.request.contextPath}/home">首页</a>
