@@ -43,7 +43,7 @@ public class UserService {
         // ---------- 构造实体并入库 ----------
         User user = new User();
         user.setUsername(username);
-        user.setPassword(MD5Util.md5(password)); // 密码加密存储
+        user.setPassword(MD5Util.encode(password)); // PBKDF2 加密存储
         user.setNickname(nickname);
         user.setPhone(phone);
         user.setRole(0); // 默认普通用户
@@ -61,7 +61,7 @@ public class UserService {
         }
         User user = userDao.findByUsername(username);
         // 用户不存在或密码错误统一提示，避免泄露账号是否存在
-        if (user == null || !user.getPassword().equals(MD5Util.md5(password))) {
+        if (user == null || !MD5Util.matches(password, user.getPassword())) {
             throw new IllegalArgumentException("登录名或密码错误");
         }
         return user;
