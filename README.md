@@ -59,6 +59,8 @@
 GamePlayOrder/
 ├─ README.md                 # 本文件：题目、技术栈、运行步骤、AI 声明
 ├─ AI_LOG.md                 # AI 协作记录（工具 / 目的 / 提示要点 / 采纳与修改）
+├─ 需求文档.md               # 需求规格 v1.0（14 项功能 + 状态机 + 验收追踪）
+├─ 架构与数据库文档.md        # 分层、ADR、调用链、5 表结构与索引设计
 ├─ pom.xml
 ├─ db/                       # 数据库脚本（一键建库）
 │  ├─ schema.sql             # 建库建表、约束、外键、索引
@@ -76,7 +78,7 @@ GamePlayOrder/
 │  │  ├─ entity/             # 5 个实体
 │  │  ├─ dao/                # 5 个 DAO，全部 PreparedStatement
 │  │  ├─ service/            # 业务规则、状态机、事务
-│  │  ├─ servlet/            # 13 个控制器（含 HealthServlet）
+│  │  ├─ servlet/            # 14 个控制器（含 HealthServlet）
 │  │  ├─ filter/             # 编码、登录、统一异常
 │  │  └─ util/               # DBUtil、PasswordUtil（MD5Util 仅保留兼容）
 │  ├─ resources/             # db.properties.example
@@ -120,6 +122,8 @@ GamePlayOrder/
 | 整改台账（评语—整改—证据） | `docs/过程/整改台账.md` |
 | 仓库过程记录（分支、PR、标签、提交规范自查） | `docs/过程/仓库过程记录.md` |
 | AI 使用日志（分级留痕与未采纳建议） | `AI_LOG.md` |
+| 需求文档（v1.0，功能清单与验收追踪） | `需求文档.md` |
+| 架构与数据库文档（分层、ADR、表结构、索引） | `架构与数据库文档.md` |
 | 答辩陈述稿与演示脚本、工程总结报告 | `docs/答辩/` |
 
 ## 常见问题
