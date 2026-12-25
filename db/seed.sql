@@ -27,12 +27,14 @@ INSERT INTO playmate (user_id, game_name, area, price, intro, status, avg_score)
 (8, '永劫无间', '双排·宗师',       40.00, '妖刀姬天花板，连招教学，带你上宗师', 1, 4.7),
 (2, '英雄联盟', '电一·钻石',       28.00, '刚申请入驻，等待管理员审核', 0, 0.0);
 
--- 订单：1 待接单、1 进行中、1 已完成（含评价与结算）、1 已取消
+-- 订单：覆盖全部 6 种状态 —— 0 待接单、1 已接单、2 进行中、3 待评价、4 已完成（含评价与结算）、5 已取消
 INSERT INTO orders (order_no, user_id, playmate_id, order_time, appoint_time, hours, total_money, remark, status, finish_time) VALUES
 ('GP20261130101500000001', 2, 1, DATE_SUB(NOW(), INTERVAL 30 MINUTE), DATE_ADD(NOW(), INTERVAL 2 HOUR), 2, 60.00, '想练打野节奏', 0, NULL),
 ('GP20261130101600000002', 2, 2, DATE_SUB(NOW(), INTERVAL 1 HOUR),   DATE_ADD(NOW(), INTERVAL 1 HOUR), 3, 114.00, '中单对线细节', 2, NULL),
 ('GP20261129190000000003', 2, 2, DATE_SUB(NOW(), INTERVAL 1 DAY),    DATE_SUB(NOW(), INTERVAL 20 HOUR), 3, 114.00, '四排吃鸡', 4, DATE_SUB(NOW(), INTERVAL 18 HOUR)),
-('GP20261128190000000004', 2, 3, DATE_SUB(NOW(), INTERVAL 2 DAY),    DATE_SUB(NOW(), INTERVAL 44 HOUR), 1, 45.00, '临时有事取消', 5, NULL);
+('GP20261128190000000004', 2, 3, DATE_SUB(NOW(), INTERVAL 2 DAY),    DATE_SUB(NOW(), INTERVAL 44 HOUR), 1, 45.00, '临时有事取消', 5, NULL),
+('GP20261201103000000005', 2, 1, DATE_SUB(NOW(), INTERVAL 4 HOUR),   DATE_ADD(NOW(), INTERVAL 3 HOUR), 2, 60.00, '已接单，等开打', 1, NULL),
+('GP20261201104500000006', 2, 4, DATE_SUB(NOW(), INTERVAL 1 DAY),    DATE_SUB(NOW(), INTERVAL 3 HOUR), 2, 64.00, '打完了还没评价', 3, DATE_SUB(NOW(), INTERVAL 2 HOUR));
 
 -- 已完成订单的评价（5 星）
 INSERT INTO review (order_id, user_id, playmate_id, score, content, create_time) VALUES

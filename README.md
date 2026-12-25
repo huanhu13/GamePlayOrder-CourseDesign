@@ -37,9 +37,21 @@
 3. **配置连接**（本机 `db.properties` 不入库）：
    ```bash
    cp src/main/resources/db.properties.example src/main/resources/db.properties
-   # 编辑 db.password 为你的本机口令
+   # 编辑 db.password 为你的本机口令，其余三项按需改
    ```
-   优先级：`db.properties` → JVM 参数 `-Ddb.password` → 环境变量 `DB_PASSWORD`。
+   文件只有三个键，没有别的开关：
+
+   | 键 | 必填 | 示例值 | 说明 |
+   | --- | --- | --- | --- |
+   | `db.url` | 是 | `jdbc:mysql://localhost:3306/gameplayorder?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8` | 四个参数缺一不可：`useSSL=false` 免证书；`allowPublicKeyRetrieval=true` 是 MySQL 8 用 `caching_sha2_password` 时的公钥检索开关，缺了会报 `Public Key Retrieval is not allowed`；`serverTimezone=Asia/Shanghai` 防时区偏移；`characterEncoding=utf8` 防中文乱码 |
+   | `db.username` | 是 | `root` | 数据库账号 |
+   | `db.password` | 是 | 你的口令 | 为空时应用启动直接抛"数据库密码未配置"，不会带空口令去连 |
+
+   取值顺序（`DBUtil.resolve`，前者覆盖后者）：`db.properties` → JVM 参数 `-Ddb.url/-Ddb.username/-Ddb.password` → 环境变量 `DB_URL/DB_USERNAME/DB_PASSWORD` → 代码内置默认（`localhost:3306/gameplayorder`、`root`、空口令）。
+
+   **关于连接池参数**：本版本没有连接池，`DBUtil` 每次 `DriverManager.getConnection()` 现开现关，所以 `db.properties` 里不存在 `maxPoolSize`、`connectionTimeout` 之类配置，填了也不生效。这是主动取舍，理由与启用阈值写在 [ADR-008](架构与数据库文档.md)；将来若要引 HikariCP，只需在 `pom.xml` 加依赖、把 `DBUtil` 改成从 `DataSource` 取连接，改动集中在一个类，配置文件再加 4 个键即可。
+
+   **打包注意**：`db.properties` 必须放在 `src/main/resources/`，`mvn package` 才会把它打进 `WEB-INF/classes/`；直接丢进 `webapps/GamePlayOrder/` 根目录不生效。
 4. **打包部署**：
    ```bash
    mvn clean package
